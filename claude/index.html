@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f08a2e">
+<title>Human Design</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:linear-gradient(#ffb648,#c9361f);color:#3b0814;font:600 18px/1.45 system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}main{display:grid;gap:20px;justify-items:center;max-width:340px}img{width:132px;height:132px}h1{font-size:30px;margin:0}p{margin:0}a,button{font:inherit;display:block;min-height:54px;padding:13px 30px;border:0;border-radius:27px;background:#3b0814;color:#fff;text-decoration:none;cursor:pointer}[hidden]{display:none}</style></head>
+<body><main><img src="icon-512.png" alt=""><h1>Human Design</h1><p id="t" role="status">Valmistellaan</p><button id="b" hidden>Asenna puhelimeen</button><a id="a" hidden>Avaa appi</a></main>
+<script>{
+const URL_='https://claude.ai/artifact/C2yd7buePeWZmUyPEyEaZz',$=i=>document.getElementById(i),say=t=>$('t').textContent=t;
+$('a').href=URL_;
+const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ready='serviceWorker'in navigator?navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready):Promise.reject();
+if(app){
+  const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  $('a').hidden=false;
+  if(back)say('');else if(navigator.onLine===false)say('Ei nettiyhteyttä. Yritä hetken päästä uudelleen.');else{say('Avataan');location.replace(URL_)}
+}else{
+  let ev=null,done=false;
+  const show=()=>{if(ev&&!done){say('Valmis asennettavaksi.');$('b').hidden=false}};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show()});
+  addEventListener('appinstalled',()=>{done=true;$('b').hidden=true;say('Asennettu. Kuvake ilmestyy aloitusnäytölle hetken päästä.')});
+  $('b').onclick=async()=>{const e=ev;ev=null;$('b').hidden=true;e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')say('Asennetaan. Odota hetki.');else say('Asennus peruttiin. Lataa sivu uudelleen, jos haluat yrittää uudestaan.')};
+  ready.then(()=>setTimeout(()=>{if(!ev&&!done&&$('b').hidden)say('Avaa Chromen valikko (kolme pistettä) ja valitse Asenna sovellus.')},4000)).catch(()=>say('Avaa tämä sivu Chromessa.'));
+}
+}</script></body></html>

@@ -1,0 +1,14 @@
+// Kehokartan piirto
+window.Body=(function(){
+const XY={64:[178,66],61:[200,66],63:[222,66],47:[178,106],24:[200,106],4:[222,106],17:[186,128],11:[214,128],43:[200,149],62:[176,200],23:[200,200],56:[224,200],16:[166,218],20:[166,240],35:[234,214],12:[234,232],45:[234,250],31:[176,262],8:[200,262],33:[224,262],1:[200,301],7:[181,316],13:[219,316],10:[160,337],25:[240,337],15:[181,358],46:[219,358],2:[200,374],21:[293,352],51:[275,369],26:[259,389],40:[307,393],5:[176,430],14:[200,430],29:[224,430],34:[166,450],27:[166,474],59:[234,474],42:[176,494],3:[200,494],9:[224,494],48:[24,412],57:[43,424],44:[61,437],50:[80,452],32:[61,467],28:[43,480],18:[24,492],36:[376,412],22:[357,424],37:[339,437],6:[320,452],49:[339,467],55:[357,480],30:[376,492],53:[176,546],60:[200,546],52:[224,546],54:[166,566],38:[166,586],58:[166,606],19:[234,566],39:[234,586],41:[234,606]};
+const Q={'20-34':[96,345],'10-34':[116,388],'10-20':[132,290],'20-57':[78,305],'16-48':[40,290],'35-36':[360,290],'12-22':[322,305],'21-45':[290,292],'18-58':[60,582],'28-38':[82,552],'32-54':[100,524],'30-41':[340,582],'39-55':[318,552],'19-49':[300,524]};
+const S={paa:'M200 18L242 80H158Z',ajna:'M158 92H242L200 166Z',kurkku:'M152 186H248V276H152Z',g:'M200 282L256 337L200 392L144 337Z',sydan:'M294 332L328 406L240 400Z',sakraali:'M152 416H248V508H152Z',perna:'M8 394L100 452L8 510Z',solar:'M392 394L300 452L392 510Z',juuri:'M152 532H248V622H152Z'};
+const path=(a,b)=>{const[x,y]=XY[a],[u,v]=XY[b],q=Q[a+'-'+b]||Q[b+'-'+a];return`M${x} ${y}${q?`Q${q[0]} ${q[1]} `:'L'}${u} ${v}`};
+function svg(c,o={}){const P=new Set(c.pg),D=new Set(c.dg),T=o.transit?new Set(Object.values(o.transit).map(x=>x.gate)):new Set(),on=new Set(c.centers),bo=new Set(o.bor||[]);
+ const kind=g=>P.has(g)&&D.has(g)?'b':P.has(g)?'p':D.has(g)?'d':null;
+ let ch='',ov='';Engine.CHANNELS.forEach(([a,b])=>{const d=path(a,b);ch+=`<path class="ch" d="${d}"/>`;[[a,0],[b,-50]].forEach(([g,off])=>{const k=kind(g),da=`pathLength="100" stroke-dasharray="50 60" stroke-dashoffset="${off}"`;if(k){ov+=`<path class="${k}" d="${d}" ${da}/>`;if(k==='b')ov+=`<path class="b2" d="${d}" ${da}/>`}if(T.has(g))ov+=`<path class="t" d="${d}" ${da}/>`})});
+ const cs=Object.entries(S).map(([k,d])=>`<path class="c${on.has(k)?' on':bo.has(k)?' bo':''}" d="${d}"${o.tap?` data-do="center" data-v="${k}"`:''}/>`).join('');
+ const gs=Object.entries(XY).map(([g,[x,y]])=>{g=+g;const k=kind(g),i=on.has(Engine.GC[g]);return`<g class="gg"${o.tap?` data-do="gate" data-v="${g}"`:''}><circle cx="${x}" cy="${y}" r="10" class="${k?(k==='d'?'gd':'ga'):T.has(g)?'gt':''}"${k||T.has(g)?'':' fill="transparent"'}/><text x="${x}" y="${y+3.6}" class="${k?(k==='d'?'td':'ta'):i?'gon':''}">${g}</text></g>`}).join('');
+ return`<svg class="bgm${o.inv?' inv':''}" viewBox="0 8 400 624" role="img" aria-label="Kehokartta">${ch}${ov}${cs}${gs}</svg>`}
+return{svg}
+})();
