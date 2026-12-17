@@ -6,3 +6,5 @@ Astronomy Engine, (c) Don Cross, MIT-lisenssi: https://github.com/cosinekitty/as
 Paikkatiedot: GeoNames (https://www.geonames.org), CC BY 4.0, muokattu: https://creativecommons.org/licenses/by/4.0/
 
 Fontit, SIL Open Font License 1.1 (https://openfontlicense.org): Inter, Montserrat, Playfair Display, Poppins, Josefin Sans, Cormorant Garamond
+
+pdf.js 4.10.38, (c) Mozilla Foundation, Apache License 2.0: https://github.com/mozilla/pdf.js, https://www.apache.org/licenses/LICENSE-2.0
