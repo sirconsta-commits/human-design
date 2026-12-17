@@ -122,7 +122,7 @@ const vToday=()=>{const c=chart(),T=C.T[c.type],x=touched(c),sg=x.t.Sun.gate,ci=
  <div class="pad">${dayCard()}
  ${WID[c.type](ci)}
  ${due.length?`<section class="card"><h2>Palaa näihin tänään</h2><div>${due.map(d=>li('!',d.title,(d.runs?.length?d.runs[d.runs.length-1].again||(d.runs[d.runs.length-1].v==='odota'?'Vastaa samaan kysymykseen uudelleen':VN[d.runs[d.runs.length-1].v]+'. Miten kävi?'):'Odotti sinua '+fi(d.back)+' asti'),'dec',d.id,'on')).join('')}</div></section>`:''}
- <section class="card"><h2>Päivän portti ${sg}: ${G[sg].name}</h2><p>${G[sg].desc}</p>${gb(GI.gate,'Avaa portti '+sg,'gate',sg)}</section>
+ <section class="card"><p class="ey">Kaikille yhteinen</p><h2 style="margin-top:-6px">Päivän portti ${sg}: ${G[sg].name}</h2><p>Aurinko on nyt portissa ${sg}, ja sama portti näkyy kaikille. Aihe on ${G[sg].key}.</p><p><b>${c.gates.includes(sg)?'Portti on myös sinun kartassasi.':'Portti ei ole sinun kartassasi. Aihe tulee sinulle ulkopuolelta.'}</b></p>${gb(GI.gate,'Avaa portti '+sg,'gate',sg)}</section>
  ${c.type==='manifestoija'?'':olo(c,ci)}
  <section class="card"><h2>Noudatitko tänään strategiaasi?</h2><p>${T.strategy}.</p>${tri('pr',[['1','Kyllä'],['0','Ei vielä']],ci.pr)}<h2>Mikä on päällimmäisenä?</h2>${tri('sg',[['sig',T.sig.split(' ja ')[0]],['nolla','Neutraali'],['not',T.not.split(' ja ')[0]]],ci.sg)}${sgT(c,ci.sg)}</section>
  ${q?`<section class="card"><h2>${C.CE[q].ask}</h2><p>Avoimen keskuksesi kysymys: ${cn(q).toLowerCase()}.</p><div class="row nw end"><textarea id="qa" class="grow" aria-label="Vastaus päivän kysymykseen" placeholder="Muutama sana riittää"></textarea>${mic('qa')}</div><div class="row sb">${btn('Tallenna','qsave',C.CE[q].ask)}<button class="lnk" data-do="qnext">Toinen kysymys</button></div></section>`:''}</div>`};
@@ -508,7 +508,7 @@ const HELP=()=>{const c=chart(),T=C.T[c.type],o=Object.keys(C.CE).filter(k=>!c.c
 ['today','Tänään','Päivän yhteenveto sinulle.',[...HOWN[c.type],
  ['Sinulle tänään','Näyttää, miten päivän planeetat koskettavat karttaasi. Jos tälle päivälle ei ole omaa tietoa, kortti näyttää viikon. Merkitykset ovat Human Designia, valintajärjestys on apin oma.','mol'],
  ['Huomaa, Vahvuus ja Varo','Otsikko kertoo, miltä päivä voi tuntua. Huomaa, Vahvuus ja Varo kertovat, mihin siinä kannattaa kiinnittää huomiota.','hd'],
- ['Päivän portti','Portti, jossa Aurinko kulkee nyt. Se vaihtuu noin kuuden päivän välein ja antaa kaikille yhteisen teeman.','hd'],
+ ['Päivän portti','Portti, jossa Aurinko kulkee nyt. Se vaihtuu noin kuuden päivän välein ja antaa kaikille yhteisen teeman. Kortti kertoo, onko portti myös sinun kartassasi.','hd'],
  [c.auth==='emotionaalinen'?'Missä kohtaa aaltoa olet?':AUQ[c.auth][0],'Napautat kohtaa ja saat heti ohjeen auktoriteettisi mukaan. Merkintä näkyy päiväkirjan kuvaajassa. Vaihtoehtojen nimet ovat apin omia.','mol'],
  ['Onko sinulla voimaa?','Ohje riippuu siitä, onko sakraalikeskus sinulla määritelty vai avoin.','mol'],
  [T.sig.split(' ja ')[0]+', Neutraali ja '+T.not.split(' ja ')[0],`${T.sig} on tyyppisi tunnusmerkki: elät omalla tavallasi. ${T.not} on varoitusmerkki siitä, että strategia on jäänyt sivuun.`,'hd'],
