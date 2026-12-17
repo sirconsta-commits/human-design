@@ -238,3 +238,4 @@ html.ko .pad .card{--bg:#0c1731;--ink:#f3f6fd;--mut:#b9c4dd;--line:#ffffff22;--s
 [data-type=projektori]{--hk:.572;--px:60%}
 .ey{font-size:14px;font-weight:700;color:var(--a)}.day h2{font-size:24px;line-height:1.18;margin-top:-6px}.dtm{font-weight:700}.dy{position:relative;height:10px;border-radius:5px;background:var(--track);margin:2px 0 4px}.dy i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--f);min-width:8px}.dy b{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
 
+dl.kv.cen{grid-template-columns:minmax(0,1fr);gap:2px}dl.kv.cen dd{margin-bottom:8px}
