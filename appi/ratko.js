@@ -91,8 +91,8 @@ function flow(x){const{type:T,auth:A,open=[],k:K0,a,runs=[],day=0}=x,ask=q=>{if(
   return go(r,'Etene.',big?['Kerro vastauksesi omalla aikataulullasi.','Pidä joka päivä aikaa yksin.']:['Pidä joka päivä aikaa yksin.'])}
 
  /* ---------- jumi ---------- */
- const voima=()=>ask({id:'voima',q:'Onko sinulla nyt voimaa tähän?',o:[['1','Kyllä'],['0','Ei, pyrähdys on ohi']]}),
-  lepo=t=>R('lepaa','Lepää nyt.',t,{why:['s'],next:['Lopeta siihen, kun voima loppuu. Se ei ole laiskuutta.','Älä yritä pysyä generaattorien tahdissa.'],care,days:2});
+ const voima=()=>ask({id:'voima',q:'Onko sinulla nyt voimaa tähän?',o:[['1','Kyllä'],['0',T==='manifestoija'?'Ei, pyrähdys on ohi':'Ei, olen väsynyt']]}),
+  lepo=t=>R('lepaa','Lepää nyt.',t,{why:['s'],next:[T==='manifestoija'?'Lopeta, kun pyrähdys on ohi. Lepo ei ole laiskuutta.':'Mene lepäämään jo ennen kuin uuvut, ja suojele untasi.','Älä yritä pysyä generaattorien tahdissa.'],care,days:2});
  if(k==='jumi'){
   if(T==='manifestoija'){if(kerrottu('Tietävätkö ne, joihin tämä vaikuttaa, mitä olet tekemässä?')==='0')return kerro('Vastustus kasvaa, kun toimit hiljaa. Se vähenee, kun olet kertonut.');
    if(voima()==='0')return lepo('Voimasi tulee pyrähdyksinä, ja tämä pyrähdys on käytetty.');
@@ -104,7 +104,7 @@ function flow(x){const{type:T,auth:A,open=[],k:K0,a,runs=[],day=0}=x,ask=q=>{if(
   if(T==='projektori'){const i=ask({id:'kutsu',q:'Onko sinut kutsuttu tähän?',o:[['1','Kyllä'],['0','Ei, yritän päästä mukaan'],['v','Olin, mutta tilanne on muuttunut']]});
    if(i==='0')return R('odota','Vetäydy.','Yrität päästä mukaan ilman kutsua, ja siitä syntyy katkeruus.',{why:['s'],next:['Lopeta tarjoutuminen ja neuvominen.','Syvennä sitä, minkä osaat, ja lepää.','Jos sinua ei nähdä täällä, se on tieto. Siirry eteenpäin.'],care,days:7,again:'Tuliko kutsu?'});
    if(i==='v'||ask({id:'nahdaan',q:'Nähdäänkö osaamisesi siinä yhä oikein?',o:[['1','Kyllä'],['0','Ei']]})==='0')return R('odota','Tarkista kutsu.','Kun rooli tai tilanne muuttuu, tunnustus pitää tarkistaa uudelleen.',{why:['s'],next:['Älä tee enempää todistaaksesi osaamistasi.','Odota, että sinut kutsutaan uudelleen. Jos ei kutsuta, sekin on vastaus.'],care,days:7,again:'Kutsuttiinko sinut uudelleen?'});
-   if(voima()==='0')return lepo('Voimasi tulee pyrähdyksinä, ja tämä pyrähdys on käytetty.');
+   if(voima()==='0')return lepo('Sinussa ei ole tasaista työvoimaa, joten lepo kuuluu tapaasi tehdä työtä.');
    const r=auth();return r.s==='odota'?wait(r):r.s==='ei'?no(r,'Päästä irti.',['Kutsu oli oikea, mutta se ei ole enää sinulle. Saat lähteä.']):go(r,'Jatka.',['Ohjaa, älä tee kaikkea itse.','Työskentele lyhyissä jaksoissa.'])}
   if(paikka()==='0')return huonoP();
   if(ask({id:'yksin',q:'Oletko ollut viime päivinä tarpeeksi yksin?',o:[['1','Kyllä'],['0','En']]})==='0')return R('lepaa','Ole ensin yksin.','Kannat muiden energiaa, ja siksi asia tuntuu jumilta.',{why:['s'],next:['Ota joka päivä hetki ilman muita, varsinkin ennen nukkumaanmenoa.','Katso asiaa vasta sen jälkeen.'],care,days:2});
