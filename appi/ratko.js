@@ -5,7 +5,7 @@ const KIND={paatos:['Pitää päättää','Kyllä vai ei, nyt vai myöhemmin'],j
 /* mitä avoimen keskuksen paineelle kuuluu sanoa */
 const PN={paa:'Kysymys voi olla jonkun muun. Sinun ei tarvitse vastata siihen.',ajna:'Sinun ei tarvitse olla varma eikä esittää varmaa.',kurkku:'Sinun ei tarvitse puhua saadaksesi huomiota.',g:'Suuntaa ei löydy pakottamalla. Oikea paikka tuo oikeat ihmiset.',sydan:'Sinun ei tarvitse todistaa mitään, joten älä lupaa todistaaksesi.',solar:'Välttelet totuutta, jotta kukaan ei suutu. Kaikki tunne tilanteessa ei ole sinun.',sakraali:'Et tunnista luontaisesti, milloin riittää. Lopeta ennen kuin olet uupunut.',perna:'Pidät kiinni jostain, mikä ei tee sinulle hyvää. Osa pelosta voi olla muiden.',juuri:'Kiirehdit päästäksesi paineesta. Kiire ei ole sinun, eikä kaikkea tarvitse saada pois alta.'};
 const PQ={paa:'Yritän vastata kysymykseen, joka ei ole minun',ajna:'Esitän varmaa',kurkku:'Puhun saadakseni huomiota',g:'Etsin suuntaa pakolla',sydan:'Yritän todistaa jotain',solar:'Välttelen totuutta, jotta kukaan ei suutu',sakraali:'En tiedä, milloin riittää',perna:'Pidän kiinni jostain, mikä ei tee hyvää',juuri:'Kiirehdin päästäkseni paineesta'};
-const MUST={manifestoija:'viha',generaattori:'turhautuminen',mg:'turhautuminen tai viha',projektori:'katkeruus',heijastaja:'pettymys'};
+const MUST={manifestoija:'viha',generaattori:'turhautuminen',mg:'turhautuminen',projektori:'katkeruus',heijastaja:'pettymys'};
 const SAC=['generaattori','mg'],INF=['manifestoija','mg'];
 /* auktoriteetin kysymys: aihe vaihtuu tilanteen mukaan */
 const AQ={
