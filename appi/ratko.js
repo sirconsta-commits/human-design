@@ -1,7 +1,10 @@
 /* Ratko: kysymykset ja vastaus tyypin, auktoriteetin ja avointen keskusten mukaan.
    Säännöt: Jovian Archive (Manifestor, Projector, Reflector, Inner Authority, Strategy and Authority), tarkistettu 16.12.2026. */
 (function(root){
-const KIND={paatos:['Pitää päättää','Kyllä vai ei, nyt vai myöhemmin'],jumi:['En pääse eteenpäin','Asia junnaa tai kohtaa vastustusta'],ihminen:['Ihmissuhde hiertää','Riita, hiljaisuus tai vaikea puhe'],paine:['Paine painaa','Kiire, huoli tai muiden vaatimus']};
+const KIND={paatos:['Pitää päättää','Kyllä vai ei, nyt vai myöhemmin'],jumi:['En pääse eteenpäin','Asia junnaa tai kohtaa vastustusta'],tunne:['Onko tämä tunne minun?','Kartta ja päivän transiitit vastaavat'],paine:['Paine painaa','Kiire, huoli tai muiden vaatimus']};
+/* tunne -> keskus. Määritelty keskus on tasainen, avoin ottaa vaikutteita muista ja transiiteista ja vahvistaa niitä (Jovian Archive: Centers, tarkistettu 17.12.2026) */
+const FE=[['solar','Voimakas tunne: ilo, suru, kiukku tai jännitys'],['perna','Pelko tai turvattomuus'],['juuri','Kiire tai levottomuus'],['sydan','Tarve todistaa tai luvata'],['g','Epäselvyys siitä, kuka olen tai minne menen'],['sakraali','Vire päällä, en osaa lopettaa'],['paa','Kysymykset pyörivät päässä'],['ajna','Tarve olla varma asiasta'],['kurkku','Tarve puhua tai tulla huomatuksi']];
+const TN={solar:'Kaikki tunne tilanteessa ei ole sinun.',perna:'Osa pelosta voi olla muiden.',juuri:'Kiire ei ole sinun, eikä kaikkea tarvitse saada pois alta.',sakraali:'Lopeta ennen kuin olet uupunut.'};
 /* mitä avoimen keskuksen paineelle kuuluu sanoa */
 const PN={paa:'Kysymys voi olla jonkun muun. Sinun ei tarvitse vastata siihen.',ajna:'Sinun ei tarvitse olla varma eikä esittää varmaa.',kurkku:'Sinun ei tarvitse puhua saadaksesi huomiota.',g:'Suuntaa ei löydy pakottamalla. Oikea paikka tuo oikeat ihmiset.',sydan:'Sinun ei tarvitse todistaa mitään, joten älä lupaa todistaaksesi.',solar:'Välttelet totuutta, jotta kukaan ei suutu. Kaikki tunne tilanteessa ei ole sinun.',sakraali:'Et tunnista luontaisesti, milloin riittää. Lopeta ennen kuin olet uupunut.',perna:'Pidät kiinni jostain, mikä ei tee sinulle hyvää. Osa pelosta voi olla muiden.',juuri:'Kiirehdit päästäksesi paineesta. Kiire ei ole sinun, eikä kaikkea tarvitse saada pois alta.'};
 const PQ={paa:'Yritän vastata kysymykseen, joka ei ole minun',ajna:'Esitän varmaa',kurkku:'Puhun saadakseni huomiota',g:'Etsin suuntaa pakolla',sydan:'Yritän todistaa jotain',solar:'Välttelen totuutta, jotta kukaan ei suutu',sakraali:'En tiedä, milloin riittää',perna:'Pidän kiinni jostain, mikä ei tee hyvää',juuri:'Kiirehdin päästäkseni paineesta'};
@@ -53,6 +56,14 @@ function flow(x){const{type:T,auth:A,open=[],k:K0,a,runs=[],day=0}=x,ask=q=>{if(
  const no=(r,h,n)=>R('ei',h,r.t,{why:['a','s'],next:n,care,days:7});
  const go=(r,h,n,why=['a','s'])=>R('etene',h,r.t,{why,next:n,care,days:7});
  const noN=()=>({manifestoija:['Kerro päätöksesi niille, joihin se vaikuttaa.'],generaattori:['Vapauta voimasi asiaan, johon kehosi vastaa kyllä.'],mg:['Kerro suunnanmuutoksesta niille, joihin se vaikuttaa.','Vapauta voimasi asiaan, johon kehosi vastaa kyllä.'],projektori:['Kieltäydy ja odota seuraavaa kutsua.'],heijastaja:['Kerro vastauksesi. Sitä ei tarvitse perustella.']}[T]);
+
+ /* tunne: oma vai muualta */
+ if(k==='tunne'){const c=ask({id:'tunne',q:'Mitä tunnet?',o:FE}),b=(x.bor||{})[c],tn=TN[c]||PN[c],I=(v,h,t,n)=>R(v,h,t,{next:n,info:1,cen:c});
+  if(!has(c))return I('oma','Se on sinun.','Tämä keskus on sinulla määritelty. Se toimii samalla tavalla, oli seurassasi kuka tahansa.',[c==='solar'?'Anna aallon mennä ohi. Älä päätä huipulla etkä pohjalla.':'Päätä auktoriteetillasi, älä tämän tunteen varassa.','Muut voivat aistia sen sinusta.']);
+  const s=ask({id:'seura',q:'Milloin tunnet sen?',o:[['h','Vain muiden seurassa'],['o','Myös yksin ollessani'],['x','En tiedä vielä']]});
+  if(s==='h')return I('muu','Se ei ole sinun.','Tämä keskus on sinulla avoin. Se ottaa tunteen ympärilläsi olevista ihmisistä ja vahvistaa sitä.'+(b?` Myös päivän transiitti vaikuttaa siihen, ${b} asti.`:''),['Ota etäisyyttä ja katso, mitä jää jäljelle.',tn]);
+  if(s==='o')return b?I('laina','Se on lainassa.',`Transiitti määrittää avoimen keskuksesi ${b} asti, ja siksi tunnet sen myös yksin.`,['Huomaa tunne, mutta älä tee sen varassa päätöksiä.',tn]):I('muu','Se on tullut muualta.','Tämä keskus on sinulla avoin, eikä se ole tasainen. Mikään transiitti ei nyt vaikuta siihen, joten mieti, kenen seurassa olet ollut.',['Anna sen mennä ohi. Sinun ei tarvitse ratkaista sitä.',tn]);
+  return I('laina',b?'Se voi olla lainassa.':'Kokeile yksin.',`Tämä keskus on sinulla avoin.${b?` Transiitti määrittää sen ${b} asti.`:' Se ottaa vaikutteita muista ihmisistä ja vahvistaa niitä.'}`,['Ole hetki yksin. Jos tunne hellittää, se tuli muilta.',tn])}
 
  /* paine: ensin mitä se on, sitten tarvittaessa päätös */
  if(k==='paine'){const p=pains('Mikä näistä on totta juuri nyt?');
