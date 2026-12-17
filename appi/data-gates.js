@@ -66,7 +66,7 @@ const raw=`1|Luova itseilmaisu|omaperäisyys|Haluat ilmaista ainutlaatuista itse
 -
 33|Vetäytyjä|yksityisyys|Vetäydyt sulattamaan kokemuksia ja pidät osan omana tietonasi. Niin muisto muuttuu viisaudeksi.|Muistojen säilyttäminen ja jakaminen oikeaan aikaan|Menneeseen takertuminen ja pelko, että se toistuu
 -
-34|Voima|itsenäinen toiminta|Sinussa on valtava voima työhön, johon kehosi todella vastaa. Se on terveintä, kun teet omaasi.|Voimakas ja toimelias elinvoima|
+34|Voima|itsenäinen toiminta|Sinussa on valtava voima, joka toimii itsenäisesti. Se on terveintä, kun teet omaasi.|Voimakas ja toimelias elinvoima|
 -
 35|Kokemusten janoaja|vaihtelu|Janoat edistystä ja uusia kokemuksia, vaikka olet nähnyt jo paljon. Muutos on opettajasi.|Kypsä oppiminen kokemuksesta|Kyllästyminen kaiken jo nähneenä
 -
