@@ -276,3 +276,4 @@ dl.kv.cen{grid-template-columns:minmax(0,1fr);gap:2px}dl.kv.cen dd{margin-bottom
 @media(max-width:370px){.p-st{font-size:14px}.p-st b{font-size:17px}.p-two>div{padding:12px 10px;font-size:14.5px}.p-or h2,.lead .p-or h2{font-size:22px}.p-bars>div{grid-template-columns:104px minmax(0,1fr) 24px}}
 :root[data-type=manifestoija]:not([data-mode=dark]) .hd h1{text-shadow:0 0 16px #fffffff0,0 0 5px #ffffffc0}
 .p-me{border-left:4px solid var(--f);padding-left:12px}.p-tr2{display:grid;gap:10px;font-size:16px;line-height:1.5}a.btn{text-decoration:none}#pdfg:empty,#pdfk:empty{display:none}
+.seg.wo5{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
